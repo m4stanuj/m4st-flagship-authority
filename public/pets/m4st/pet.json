@@ -1,0 +1,44 @@
+{
+  "name": "M4ST Pet",
+  "id": "m4st-pet",
+  "author": "Mast Anuj (@m4stanuj)",
+  "frameWidth": 128,
+  "frameHeight": 128,
+  "columns": 8,
+  "rows": 8,
+  "fps": 10,
+  "animations": {
+    "01_idle_ready": {
+      "row": 0,
+      "frames": 8
+    },
+    "02_wave_greeting": {
+      "row": 1,
+      "frames": 8
+    },
+    "03_voice_eq": {
+      "row": 2,
+      "frames": 8
+    },
+    "05_turbo_boost": {
+      "row": 3,
+      "frames": 8
+    },
+    "07_thinking_cubes": {
+      "row": 4,
+      "frames": 8
+    },
+    "10_alert_warning": {
+      "row": 5,
+      "frames": 8
+    },
+    "14_victory_crown": {
+      "row": 6,
+      "frames": 8
+    },
+    "15_sleep_zzz": {
+      "row": 7,
+      "frames": 8
+    }
+  }
+}

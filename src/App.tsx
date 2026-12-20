@@ -29,6 +29,7 @@ import { SplitTextReveal } from "./components/reactbits/SplitTextReveal";
 import { SpotlightBento } from "./components/reactbits/SpotlightBento";
 import { StackMarquee } from "./components/reactbits/StackMarquee";
 import { SystemsWorkbench } from "./components/SystemsWorkbench";
+import { RouterDemo } from "./components/RouterDemo";
 import { NexusNetwork } from "./components/NexusNetwork";
 import { applyRouteMeta } from "./route-meta";
 
@@ -348,7 +349,7 @@ export function App({ initialPath = "/" }: AppProps) {
                 </div>
 
                 <SplitTextReveal
-                  lines={["Build systems.", "Make intelligence", "work."]}
+                  lines={["I build AI tools", "that keep working", "when APIs fail."]}
                   className="hero-title"
                 />
 
@@ -362,20 +363,10 @@ export function App({ initialPath = "/" }: AppProps) {
                       ), an independent AI &amp; systems builder creating M4ST: agent orchestration, MCP toolchains,
                       cloud-routed LLM gateways, creative automation with KairoCut, and interactive 3D worlds.
                     </p>
+                    <RouterDemo />
                     <div className="cta-row" style={{ marginBottom: 24 }}>
-                      <MagneticButton
-                        href="#brigade-arena"
-                        onClick={() => {
-                          soundEngine.playSfx("missionStart");
-                          document.getElementById("brigade-arena")?.scrollIntoView({ behavior: "smooth" });
-                        }}
-                        className="btn-solid"
-                      >
-                        Enter 56-Agent Arena <ArrowRight size={15} aria-hidden="true" />
-                      </MagneticButton>
-                      <MagneticButton href="/work" onClick={() => navigate("/work")} className="btn-outline">
-                        Explore {PROJECTS.length} Open-Source Systems
-                      </MagneticButton>
+                      <a className="btn-solid" href="/work">Review my work</a>
+                      <a className="btn-outline" href="#contact-section">Contact Anuj</a>
                     </div>
 
                     <SpotlightBento className="telemetry-panel gs-reveal">

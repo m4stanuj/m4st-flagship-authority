@@ -705,3 +705,14 @@ footer { padding: 42px 0 96px; color: var(--text-muted); font-size: 13px; }
 @media(max-width:900px){.nexus-destinations{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.nexus-intro{grid-template-columns:1fr;gap:12px}.nexus-destinations{grid-template-columns:1fr}.nexus-destination img{aspect-ratio:16/8}.brand-alias{display:none}}
 @media(prefers-reduced-motion:reduce){.nexus-destination{transition:none}.nexus-destination:hover{transform:none}}
+
+.route-demo{margin:20px 0;padding:18px;border:1px solid var(--border-strong);border-radius:16px;background:var(--surface);color:var(--text)}
+.rd-head,.rd-actions,.route-demo ol{display:flex;align-items:center;flex-wrap:wrap;gap:10px;justify-content:space-between}
+.rd-head span{font:12px var(--font-mono);color:var(--text-muted)}
+.route-demo ol{padding:0;list-style:none;justify-content:flex-start;font:600 13px/1.6 var(--font-mono)}
+.route-demo li{color:var(--emerald)}
+.route-demo li+li:before{content:"→ ";color:var(--text-muted)}
+.route-demo .rd-error{color:var(--accent)}
+.hero-copy .route-demo p{font:15px/1.5 var(--font-sans);margin:10px 0;color:var(--text-muted)}
+.rd-actions button{background:var(--text);color:var(--bg);font:600 14px var(--font-sans);padding:12px 16px;border:0;border-radius:8px;cursor:pointer;min-height:44px}
+.rd-actions a{font-size:14px;text-decoration:underline}

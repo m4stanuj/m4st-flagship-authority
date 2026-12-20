@@ -20,6 +20,17 @@ try{
   await click("Surprise me ↗");await page.keyboard.press("Control+k");
   await area.locator("input").fill("kairocut");await area.locator("summary").first().waitFor();
   await click("Build log");assert.equal(await area.locator("time").count(),5);
+  await area.getByText("How M4ST grew").click();
+  assert.equal(await area.locator(".vs-history article").count(),7);
+  await click("Pet guide");await area.locator("select").selectOption("1");
+  await click("Try failover →");await area.getByText("Trigger a rate limit").waitFor();
+  await area.locator(".vs-passport summary").click();
+  await area.getByRole("checkbox").check();
+  await page.waitForFunction(()=>Boolean(localStorage.getItem("m4st_passport_v1")));
+  await page.reload({waitUntil:"domcontentloaded"});
+  await area.locator(".vs-passport summary").click();
+  await area.getByRole("checkbox").uncheck();
+  assert.equal(await page.evaluate(()=>localStorage.getItem("m4st_passport_v1")),null);
   await click("Hiring");assert.ok(await area.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
   await area.getByText("Résumé & PDF").click();await page.getByText("Print / Save as PDF").waitFor();
   console.log("Visitor flows passed at",width);await page.close();

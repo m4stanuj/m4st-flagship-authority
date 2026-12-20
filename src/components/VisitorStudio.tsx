@@ -3,8 +3,16 @@ import { PROJECTS, SITE } from "../data/site";
 import { RouterDemo } from "./RouterDemo";
 import "./visitor.css";
 
-const modes = ["Hiring", "Build with me", "Playground", "Find a project", "Build log"];
-const evidence = [["MAST","2026-12-17","https://github.com/m4stanuj/MAST/commit/a843b88c4b07cd05e8e6ebf604c64dfddd85d409","a843b88c"],["kairocut","2026-12-16","https://github.com/m4stanuj/kairocut/commit/4e4e684b1914b58ac61cca0fa82f57329fabc3ba","4e4e684b"],["M4STCLAW","2026-12-16","https://github.com/m4stanuj/M4STCLAW/commit/a873e67dfe5c611175657262d543568de06f4274","a873e67d"],["semantic-cache-engine","2026-12-16","https://github.com/m4stanuj/semantic-cache-engine/commit/5441eb4a5e20661625a061d517e1489f2b6dfe35","5441eb4a"],["mast-llm-router","2026-12-16","https://github.com/m4stanuj/mast-llm-router/commit/cdbf75a0b28ff7392ff0c1398998573dcff835fc","cdbf75a0"]];
+const modes = ["Hiring", "Build with me", "Playground", "Find a project", "Build log","Pet guide"];
+import evidence from "../data/evidence.json";
+const historyRows=[["2026-04-20","M4STCLAW","Coordinating agents and keeping track of their work"],["2026-05-10","MAST","Bringing developer tools into a single workspace"],["2026-05-29","mast-llm-router","Recovering when an AI provider hits its limits"],["2026-07-28","mast-designs","Exploring different ways to present a portfolio"],["2026-12-05","kairocut","Automating video cuts with Python and FFmpeg"],["2026-12-12","m4st-sky-city","Building a portfolio you can walk through"],["2026-12-16","m4st-flagship-authority","Bringing the projects together in one place"]];
+const guideRoutes=[
+ ["I want to hire Anuj","Start with the one-page résumé, then inspect the repositories for the work that fits your role.",0,0,"Review experience"],
+ ["My AI API keeps failing","Trigger a rate limit and watch the example switch providers. The source link opens the actual router.",2,0,"Try failover"],
+ ["I edit video","Compare the original reel with a shorter playback using two sample cuts.",2,1,"Open the editing demo"],
+ ["I need automation","Estimate the scope of a sprint and bring your requirements into the contact form.",1,0,"Plan a project"],
+ ["How did M4ST start?","Follow the public repository history from the first operator project to Sky City.",4,0,"Explore the timeline"]
+] as const;
 const labs = ["AI routing", "Video cuts", "Agent mission", "Cache"];
 const missions = [
   ["Plan", "Pick a task and identify its inputs."],
@@ -41,9 +49,15 @@ function Lab({index, lite}:{index:number;lite:boolean}) {
 
 export function VisitorStudio({lite,toggle}:{lite:boolean;toggle:()=>void}){
  const [mode,change]=useState(0),[lab,choose]=useState(0),[query,search]=useState(""),[seen,mark]=useState<number[]>([]);
+ const [route,setRoute]=useState(0);
+ const [remember,savePreference]=useState(false);
+ const [storageError,setStorageError]=useState(false);
+ const guide=guideRoutes[route];
+ useEffect(()=>{try{const raw=localStorage.getItem("m4st_passport_v1");if(raw){const ids=JSON.parse(raw);if(Array.isArray(ids)){mark(modes.map((_,i)=>i).filter(i=>ids.includes(i)));savePreference(true)}}}catch{setStorageError(true)}},[]);
+ useEffect(()=>{if(remember)try{localStorage.setItem("m4st_passport_v1",JSON.stringify(seen))}catch{setStorageError(true);savePreference(false)}},[remember,seen]);
  function select(i:number){change(i);mark(s=>s.includes(i)?s:[...s,i])}
  useEffect(()=>{
-   function open(){const i=["#hire","#brief","#play","#find","#log"].indexOf(location.hash);if(i>=0){select(i);document.getElementById("studio")?.scrollIntoView()}}
+   function open(){const i=["#hire","#brief","#play","#find","#log","#guide"].indexOf(location.hash);if(i>=0){select(i);document.getElementById("studio")?.scrollIntoView()}}
    function shortcut(e:KeyboardEvent){if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();select(3);requestAnimationFrame(()=>document.getElementById("project-query")?.focus())}}
    open();window.addEventListener("hashchange",open);window.addEventListener("keydown",shortcut);
    return ()=>{window.removeEventListener("hashchange",open);window.removeEventListener("keydown",shortcut)}
@@ -61,8 +75,15 @@ export function VisitorStudio({lite,toggle}:{lite:boolean;toggle:()=>void}){
  {mode===3&&<><label htmlFor="project-query">Search projects and skills · Ctrl / ⌘ K</label><input id="project-query" placeholder="Try video editing, SQLite or Python" value={query} onChange={e=>search(e.target.value)}/>
  <p role="status">{results.length?results.length+" matching projects":"Try another tool or skill."} · Local keyword search</p>
  {results.map(({p})=><details key={p.id}><summary>{p.name} · {p.tag}</summary><p>{p.summary}</p><a href={p.repoUrl}>Open repository ↗</a></details>)}</>}
- {mode===4&&<><h3>Selected engineering changes</h3><p>Public GitHub snapshots. Open a commit to inspect the diff.</p>{evidence.map(([name,date,url,sha])=><a className="vs-change" key={sha} href={url}><time>{date}</time> {name} <code>{sha} ↗</code></a>)}</>}
+ {mode===4&&<><h3>Selected engineering changes</h3><p>Each build checks GitHub and keeps a saved snapshot if the request fails. Open any commit to see the diff.</p>{evidence.map(([name,date,url,sha])=><a className="vs-change" key={sha} href={url}><time>{date}</time> {name} <code>{sha} ↗</code></a>)}<details className="vs-history"><summary>How M4ST grew</summary><p>I’m Anuj, a BCA student in Bareilly. I work on AI reliability, editing tools and interactive worlds. These dates show when I created each GitHub repository.</p>{historyRows.map(([date,name,story])=><article key={name}><small>{date}</small><a href={"https://github.com/m4stanuj/"+name}>{name} ↗</a><p>{story}</p></article>)}</details></>}
+ {mode===5&&<div className="vs-guide"><img src="/pets/m4st/expr/02_wave_greeting.webp" alt="" width="80" height="80"/><h3>Let me show you around.</h3><label htmlFor="tour-choice">Choose your goal</label><select id="tour-choice" value={route} onChange={e=>setRoute(Number(e.target.value))}>{guideRoutes.map(([title],i)=><option key={title} value={i}>{title}</option>)}</select><p role="status">{guide[1]}</p><button onClick={()=>{choose(guide[3]);select(guide[2])}}>{guide[4]} →</button></div>}
  </div>
- {seen.length>0&&<small>{seen.length} of 5 sections explored this visit {seen.length===5&&<a href="https://m4st-sky-city.vercel.app/"> · Visit Sky City ↗</a>}</small>}
+ <details className="vs-passport"><summary>Visitor passport · {seen.length}/{modes.length}</summary>
+ <p>{seen.length===modes.length?"All six stops explored.": "Explore each section to complete your tour."}</p>
+ <progress max={modes.length} value={seen.length} aria-label="Tour progress"/>
+ <label><input type="checkbox" checked={remember} onChange={e=>{savePreference(e.target.checked);if(!e.target.checked)try{localStorage.removeItem("m4st_passport_v1")}catch{setStorageError(true)}}}/> Remember progress on this browser</label>
+ <button onClick={()=>mark([])}>Reset progress</button>
+ {storageError&&<p>Browser storage unavailable. Progress may not persist.</p>}
+ {seen.length===modes.length&&<a href="https://m4st-sky-city.vercel.app/">Explore Sky City ↗</a>}</details>
  </section>
 }

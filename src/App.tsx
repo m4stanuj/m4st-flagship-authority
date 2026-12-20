@@ -987,7 +987,7 @@ export function App({ initialPath = "/" }: AppProps) {
               <div className="article-body">
                 <p>
                   This site self-hosts all fonts locally (zero Google Fonts CDN calls) and stores only your theme selection (
-                  <code>m4st_theme</code>) and consent status (<code>m4st_cookie_consent</code>) in browser localStorage.
+                  <code>m4st_theme</code>), Lite mode (<code>m4st_lite</code>), optional section progress (<code>m4st_passport_v1</code>) and consent status (<code>m4st_cookie_consent</code>) in browser localStorage.
                 </p>
                 <p>
                   Core Web Vitals measurement activates only when you choose Accept in the consent banner. No third-party ad

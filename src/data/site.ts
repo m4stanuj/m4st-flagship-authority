@@ -87,8 +87,8 @@ export const PROJECTS: ProjectItem[] = [
     summary:
       "Interactive 3D orbital sky-city portfolio powered by Three.js, Rapier3D physics, spatial Web Audio radio stations, and live 3D agent mascot companions.",
     stack: ["Three.js", "Rapier3D", "TypeScript", "GLB"],
-    metric: "60fps WebGL · Spatial Audio",
-    repoUrl: "https://github.com/m4stanuj/M4STCLAW",
+    metric: "WebGL · Spatial Audio",
+    repoUrl: "https://github.com/m4stanuj/m4st-sky-city",
     previewMedia: "/scenes/skycity-world.webp",
     highlights: [
       "Custom 3D M4ST Pet + Claw3D furniture GLBs & dynamic visor",

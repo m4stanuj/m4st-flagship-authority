@@ -29,7 +29,7 @@ import { SplitTextReveal } from "./components/reactbits/SplitTextReveal";
 import { SpotlightBento } from "./components/reactbits/SpotlightBento";
 import { StackMarquee } from "./components/reactbits/StackMarquee";
 import { SystemsWorkbench } from "./components/SystemsWorkbench";
-import { RouterDemo } from "./components/RouterDemo";
+import { VisitorStudio } from "./components/VisitorStudio";
 import { NexusNetwork } from "./components/NexusNetwork";
 import { applyRouteMeta } from "./route-meta";
 
@@ -52,6 +52,8 @@ export function App({ initialPath = "/" }: AppProps) {
   const [path, setPath] = useState<string>(() =>
     typeof window !== "undefined" ? normalizePath(window.location.pathname) : normalizePath(initialPath)
   );
+  const [lite,setLite]=useState(true);
+  useEffect(()=>{try {const saved=localStorage.getItem("m4st_lite");setLite(saved===null ? window.matchMedia("(max-width: 700px), (prefers-reduced-motion: reduce)").matches : saved==="1")}catch{}},[]);
   const [theme, setTheme] = useState<"dark" | "light">("dark");
   const [toast, setToast] = useState<string | null>(null);
   const [cookieChoice, setCookieChoice] = useState<string | null>(null);
@@ -338,7 +340,7 @@ export function App({ initialPath = "/" }: AppProps) {
         {path === "/" && (
           <>
             <section className="hero">
-              <ContourCanvas />
+              {!lite && <ContourCanvas />}
               <div className="container">
                 <div className="eyebrow-row">
                   <DecryptedText text="M4ST / MAST ANUJ // AUTONOMOUS SYSTEMS" />
@@ -349,7 +351,7 @@ export function App({ initialPath = "/" }: AppProps) {
                 </div>
 
                 <SplitTextReveal
-                  lines={["I build AI tools", "that keep working", "when APIs fail."]}
+                  lines={["AI tools, video", "workflows and", "playable worlds."]}
                   className="hero-title"
                 />
 
@@ -363,7 +365,7 @@ export function App({ initialPath = "/" }: AppProps) {
                       ), an independent AI &amp; systems builder creating M4ST: agent orchestration, MCP toolchains,
                       cloud-routed LLM gateways, creative automation with KairoCut, and interactive 3D worlds.
                     </p>
-                    <RouterDemo />
+                    <VisitorStudio lite={lite} toggle={()=>{setLite(!lite);try{localStorage.setItem("m4st_lite",lite?"0":"1")}catch{}}}/>
                     <div className="cta-row" style={{ marginBottom: 24 }}>
                       <a className="btn-solid" href="/work">Review my work</a>
                       <a className="btn-outline" href="#contact-section">Contact Anuj</a>
@@ -390,11 +392,11 @@ export function App({ initialPath = "/" }: AppProps) {
                     </SpotlightBento>
                   </div>
 
-                  <Hero3DStage
+                  {lite ? <img src="/scenes/mastclaw-hero.webp" alt="M4STCLAW project illustration" style={{ width:"100%", borderRadius:20, alignSelf:"start" }}/> : <Hero3DStage
                     onJumpToBrigade={() =>
                       document.getElementById("brigade-arena")?.scrollIntoView({ behavior: "smooth" })
                     }
-                  />
+                  />}
                 </div>
               </div>
             </section>
@@ -414,7 +416,7 @@ export function App({ initialPath = "/" }: AppProps) {
                     Sanctuary engineers, and 43 ANG specialists coordinate in a simulation across 6 Orbital Bays.
                   </p>
                 </div>
-                <AgentBrigadeArena />
+                {lite ? <button className="btn-outline" onClick={()=>setLite(false)}>Load interactive arena and 3D</button> : <AgentBrigadeArena />}
               </div>
             </section>
 
@@ -430,7 +432,7 @@ export function App({ initialPath = "/" }: AppProps) {
                     official M4ST Pet expression visor.
                   </p>
                 </div>
-                <CinemaReelDeck />
+                {lite ? <a href="/reels/kairocut-director.mp4">Watch the KairoCut reel</a> : <CinemaReelDeck />}
               </div>
             </section>
 
@@ -505,7 +507,7 @@ export function App({ initialPath = "/" }: AppProps) {
                 <div className="section-head">
                   <div>
                     <span className="sec-kicker">04 / Interactive Engineering Lab</span>
-                    <h2 className="sec-title">Live Demos, CLI Benchmarks &amp; Cloud Mesh</h2>
+                    <h2 className="sec-title">Architecture, Example Traces &amp; Tools</h2>
                   </div>
                   <p className="sec-sub">
                     Inspect real recorded terminal runs, pytest gates, and Oracle + GCP architecture diagrams directly.
@@ -720,10 +722,10 @@ export function App({ initialPath = "/" }: AppProps) {
               <div className="section-head">
                 <div>
                   <span className="sec-kicker">Open-Source Portfolio</span>
-                  <h1 className="sec-title">All {PROJECTS.length} Production Systems &amp; Repositories</h1>
+                  <h1 className="sec-title">All {PROJECTS.length} Projects &amp; Repositories</h1>
                 </div>
                 <p className="sec-sub">
-                  Verified codebases under github.com/m4stanuj with automated pytest/node:test coverage and MIT licensing.
+                  Explore the repositories for implementation details, tests and individual licenses.
                 </p>
               </div>
               <div className="bento-grid">
@@ -1211,7 +1213,7 @@ export function App({ initialPath = "/" }: AppProps) {
             <a href="https://mast-workspace.vercel.app/">MAST Intelligence</a>
             <a href="https://m4st-sky-city.vercel.app/">M4ST Universe</a>
             <a href="https://mast-anuj.vercel.app/">Design archive</a>
-            <a href="/sitemap.xml">Sitemap</a>
+            <a href="/resume/">Résumé</a><a href="/sitemap.xml">Sitemap</a>
             <a href="/rss.xml">RSS</a>
             <a href="/llms.txt">llms.txt</a>
             <button type="button" className="link-btn" onClick={() => setShowCookieBanner(true)}>

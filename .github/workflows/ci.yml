@@ -27,3 +27,11 @@ jobs:
 
       - name: Build & Prerender
         run: npm run build
+
+      - name: Check visitor paths with Chrome
+        run: |
+          npm install --prefix "$RUNNER_TEMP/visitor" --ignore-scripts --no-audit --no-fund playwright-core@1.51.1
+          cp scripts/visitor-check.mjs "$RUNNER_TEMP/visitor/"
+          python3 -m http.server 4188 --bind 127.0.0.1 --directory dist &
+          trap 'kill $!' EXIT
+          node "$RUNNER_TEMP/visitor/visitor-check.mjs"

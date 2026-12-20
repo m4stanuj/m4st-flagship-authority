@@ -29,7 +29,7 @@ export const SITE = {
   email: "m4stanuj@gmail.com",
   location: "Bareilly, India · IST (UTC+5:30)",
   canonicalUrl: "https://mast-anuj.pages.dev",
-  oracleMirrorUrl: "http://130.210.56.118",
+  oracleMirrorUrl: "http://example.invalid",
   vercelStudioUrl: "https://m4stanujgithubio.vercel.app",
   github: "https://github.com/m4stanuj",
   x: "https://x.com/m4stanuj",
@@ -38,11 +38,11 @@ export const SITE = {
   subhead:
     "Mast Anuj (@m4stanuj) orchestrates 56 parallel AI agent mascots across Oracle Cloud, Model Context Protocol toolchains, zero-VRAM LLM failover routers, and bespoke 3D/WebGL worlds.",
   telemetry: [
-    { label: "Active Agent Brigade", value: "56 Parallel Pets" },
-    { label: "Oracle Cloud Mesh", value: "130.210.56.118 (24/7)" },
-    { label: "MCP & Skill Registry", value: "21+ Servers · 128 Skills" },
-    { label: "Telemetry Warehouse", value: "GCP BigQuery (m4st_intel)" },
-    { label: "Workstation VRAM Tax", value: "0.0 GB (Cloud-Routed)" },
+    { label: "Agent visualization", value: "56 illustrative personas" },
+    { label: "Cloud architecture", value: "Oracle Cloud · private endpoints" },
+    { label: "Tool registry", value: "MCP and skill integrations" },
+    { label: "Telemetry architecture", value: "BigQuery warehouse integration" },
+    { label: "Execution design", value: "Cloud-routed workloads" },
   ],
 };
 

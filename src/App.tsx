@@ -29,6 +29,7 @@ import { SplitTextReveal } from "./components/reactbits/SplitTextReveal";
 import { SpotlightBento } from "./components/reactbits/SpotlightBento";
 import { StackMarquee } from "./components/reactbits/StackMarquee";
 import { SystemsWorkbench } from "./components/SystemsWorkbench";
+import { applyRouteMeta } from "./route-meta";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
@@ -51,7 +52,7 @@ export function App({ initialPath = "/" }: AppProps) {
   );
   const [theme, setTheme] = useState<"dark" | "light">("dark");
   const [toast, setToast] = useState<string | null>(null);
-  const [cookieChoice, setCookieChoice] = useState<string | null>("all");
+  const [cookieChoice, setCookieChoice] = useState<string | null>(null);
   const [showCookieBanner, setShowCookieBanner] = useState(false);
   const [vitals, setVitals] = useState<{ lcpMs?: number; cls?: number; inpMs?: number }>({});
 
@@ -80,13 +81,15 @@ export function App({ initialPath = "/" }: AppProps) {
     setTheme(isLight ? "light" : "dark");
 
     const savedConsent = localStorage.getItem("m4st_cookie_consent");
-    if (!savedConsent) {
+    if (savedConsent !== "all" && savedConsent !== "essential") {
       setCookieChoice(null);
       const t = window.setTimeout(() => setShowCookieBanner(true), 650);
       return () => window.clearTimeout(t);
     }
     setCookieChoice(savedConsent);
   }, []);
+
+  useEffect(() => { applyRouteMeta(path); }, [path]);
 
   // Consent-gated Core Web Vitals RUM (Pillar 10 & 13)
   useEffect(() => {
@@ -339,7 +342,7 @@ export function App({ initialPath = "/" }: AppProps) {
                   <DecryptedText text="MAST ANUJ // @M4STANUJ // 56-AGENT ORACLE MESH" />
                   <span className="status-pill">
                     <span className="pulse-dot" aria-hidden="true" />
-                    56 Agents Online · Available for Sprints
+                    56 Agent Personas · Available for Sprints
                   </span>
                 </div>
 
@@ -384,7 +387,7 @@ export function App({ initialPath = "/" }: AppProps) {
                         </div>
                       </div>
                       <div className="telemetry-head">
-                        <span>Verified Live Stack</span>
+                        <span>Architecture Overview</span>
                         <span>M4ST OS v9.2</span>
                       </div>
                       {SITE.telemetry.map((row) => (

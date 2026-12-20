@@ -177,7 +177,7 @@ gsap.ticker.lagSmoothing(0);`,
         heading: "Separating Control Plane, Edge Web, and Telemetry",
         paragraphs: [
           "Static authority websites belong on Cloudflare Pages edge nodes where immutable caching delivers sub-second TTFB globally. Stateful background monitors (Uptime Kuma, Beszel, Dozzle, Vaultwarden, PocketBase) live in hardened containers on Oracle Cloud with automated firewall persistence.",
-          "Execution events and daily health ledgers stream asynchronously into GCP BigQuery (`m4st_intel`), turning every build and cron run into queryable reliability metrics.",
+          "Execution events and daily health ledgers stream asynchronously into GCP BigQuery (`example_dataset`), turning every build and cron run into queryable reliability metrics.",
         ],
       },
     ],

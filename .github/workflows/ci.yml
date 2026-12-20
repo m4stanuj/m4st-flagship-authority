@@ -35,3 +35,12 @@ jobs:
           python3 -m http.server 4188 --bind 127.0.0.1 --directory dist &
           trap 'kill $!' EXIT
           node "$RUNNER_TEMP/visitor/visitor-check.mjs"
+
+      - name: Save responsive review images
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: visitor-review
+          path: visitor-shots/
+          retention-days: 5
+          if-no-files-found: warn

@@ -29,6 +29,7 @@ import { SplitTextReveal } from "./components/reactbits/SplitTextReveal";
 import { SpotlightBento } from "./components/reactbits/SpotlightBento";
 import { StackMarquee } from "./components/reactbits/StackMarquee";
 import { SystemsWorkbench } from "./components/SystemsWorkbench";
+import { NexusNetwork } from "./components/NexusNetwork";
 import { applyRouteMeta } from "./route-meta";
 
 if (typeof window !== "undefined") {
@@ -289,7 +290,7 @@ export function App({ initialPath = "/" }: AppProps) {
             }}
           >
             <img src="/avatar.png" alt="Mast Anuj portrait" width={34} height={34} className="brand-avatar" />
-            <span>Mast Anuj</span>
+            <span>M4ST <small className="brand-alias">/ Mast Anuj</small></span>
           </a>
 
           <nav className="topnav" aria-label="Primary navigation">
@@ -339,7 +340,7 @@ export function App({ initialPath = "/" }: AppProps) {
               <ContourCanvas />
               <div className="container">
                 <div className="eyebrow-row">
-                  <DecryptedText text="MAST ANUJ // @M4STANUJ // 56-AGENT ORACLE MESH" />
+                  <DecryptedText text="M4ST / MAST ANUJ // AUTONOMOUS SYSTEMS" />
                   <span className="status-pill">
                     <span className="pulse-dot" aria-hidden="true" />
                     56 Agent Personas · Available for Sprints
@@ -347,7 +348,7 @@ export function App({ initialPath = "/" }: AppProps) {
                 </div>
 
                 <SplitTextReveal
-                  lines={["56-Agent Orbital Mesh.", "Built Solo. Zero GPU", "Bloat."]}
+                  lines={["Build systems.", "Make intelligence", "work."]}
                   className="hero-title"
                 />
 
@@ -358,9 +359,8 @@ export function App({ initialPath = "/" }: AppProps) {
                       <a href={SITE.github} target="_blank" rel="noopener noreferrer">
                         {SITE.handle}
                       </a>
-                      ), an independent AI &amp; systems architect. I run a 56-agent coordinated brigade across Oracle
-                      Cloud &amp; local workstations—combining MCP toolchains, zero-VRAM LLM failover routers,
-                      KairoCut video automation, and bespoke 3D/WebGL worlds.
+                      ), an independent AI &amp; systems builder creating M4ST: agent orchestration, MCP toolchains,
+                      cloud-routed LLM gateways, creative automation with KairoCut, and interactive 3D worlds.
                     </p>
                     <div className="cta-row" style={{ marginBottom: 24 }}>
                       <MagneticButton
@@ -409,17 +409,18 @@ export function App({ initialPath = "/" }: AppProps) {
             </section>
 
             <StackMarquee items={STACK_MARQUEE} />
+            <NexusNetwork />
 
             <section className="section">
               <div className="container">
                 <div className="section-head">
                   <div>
-                    <span className="sec-kicker">01 / Live Multi-Agent Coordination</span>
-                    <h2 className="sec-title">56 AI Agent Pets Working in Lockstep</h2>
+                    <span className="sec-kicker">Multi-Agent Coordination Demo</span>
+                    <h2 className="sec-title">Explore 56 Illustrated Agent Personas</h2>
                   </div>
                   <p className="sec-sub">
                     Click any mascot or dispatch a swarm run to watch M4ST Commander, Clawd, Codex, Molty, Hermes
-                    Sanctuary engineers, and 43 ANG specialists coordinate across 6 Orbital Bays.
+                    Sanctuary engineers, and 43 ANG specialists coordinate in a simulation across 6 Orbital Bays.
                   </p>
                 </div>
                 <AgentBrigadeArena />
@@ -446,8 +447,8 @@ export function App({ initialPath = "/" }: AppProps) {
               <div className="container">
                 <div className="section-head">
                   <div>
-                    <span className="sec-kicker">03 / Open-Source Proofs</span>
-                    <h2 className="sec-title">Built, Tested &amp; Verified Systems</h2>
+                    <span className="sec-kicker">Open-Source Project Directory</span>
+                    <h2 className="sec-title">Explore the Engineering Systems</h2>
                   </div>
                   <a
                     href="/work"
@@ -1216,6 +1217,9 @@ export function App({ initialPath = "/" }: AppProps) {
             >
               Terms
             </a>
+            <a href="https://mast-workspace.vercel.app/">MAST Intelligence</a>
+            <a href="https://m4st-sky-city.vercel.app/">M4ST Universe</a>
+            <a href="https://mast-anuj.vercel.app/">Design archive</a>
             <a href="/sitemap.xml">Sitemap</a>
             <a href="/rss.xml">RSS</a>
             <a href="/llms.txt">llms.txt</a>

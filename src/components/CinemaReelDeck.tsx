@@ -15,7 +15,7 @@ const REELS = [
   {
     id: "oracle",
     title: "Oracle 24/7 Autonomous Jarvis",
-    tag: "130.210.56.118 · systemd",
+    tag: "Cloud infrastructure · systemd",
     metric: "Queue-First + Artifact Gate",
     src: "/reels/oracle-24x7.mp4",
     poster: "/scenes/command-room.webp",

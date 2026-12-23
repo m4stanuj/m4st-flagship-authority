@@ -22,3 +22,5 @@ Use the four existing destinations. Cloudflare Pages hosts the main portfolio. M
 
 ## Checkpoint
 21 Dec: historical preview builds established. Flagship guide, local opt-in progress, seven repository dates, per-build public commit refresh and Chrome tests staged. Next: inspect current CI and deployment mappings, then run the contact and media checks. Record evidence and blockers separately.
+
+23 Dec: removed the infrastructure address from CinemaReelDeck on the review branch (commit 5c61d54ee9f595e0c3539181c502df4acd3b8f3d); reread confirms zero IPv4 literals in that component. CI run 51345692395 queued at initial check. Main unchanged; rendered/build asset verification and release approval remain outstanding. Next: verify CI for latest head and inspect generated assets for the removed literal, then validate Workspace and Universe current-head checks. Inventory: 18 Vercel projects, no additions.

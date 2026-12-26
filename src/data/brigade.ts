@@ -56,8 +56,8 @@ export const ORBITAL_BAYS: OrbitalBay[] = [
   {
     id: "nexus",
     title: "Oracle Nexus Core",
-    subtitle: "m4st-jarvis · PocketBase :8095 · Coord MCP :8096",
-    endpoint: "130.210.56.118",
+    subtitle: "m4st-jarvis · PocketBase (private endpoint) · Coord MCP (private endpoint)",
+    endpoint: "example.invalid",
     accent: "#22d3ee",
     x: 50,
     y: 50,
@@ -89,7 +89,7 @@ export const ORBITAL_BAYS: OrbitalBay[] = [
   {
     id: "telemetry",
     title: "OSINT & Telemetry Dome",
-    subtitle: "cai-osint ScopeGuard · BigQuery m4st_intel · FTS5",
+    subtitle: "cai-osint ScopeGuard · BigQuery example_dataset · FTS5",
     endpoint: "100% Allowlist Gated",
     accent: "#10b981",
     x: 19,
@@ -135,7 +135,7 @@ const HERO_CREW: AgentPetNode[] = [
     palette: { primary: "#607efa", secondary: "#22d3ee", dark: "#111b4d", face: "#22d3ee" },
     x: 50,
     y: 49,
-    task: "Dispatching atomic epoch leases across 56 parallel workers on Oracle 130.210.56.118",
+    task: "Dispatching atomic epoch leases across 56 parallel workers on Oracle example.invalid",
     coordinatesWith: ["hero-clawd", "hero-codex", "hero-molty", "hero-kitsune"],
     badge: "3D GLB + 24 Moods",
   },
@@ -237,7 +237,7 @@ const HERO_CREW: AgentPetNode[] = [
     palette: { primary: "#10b981", secondary: "#eab308", dark: "#064e3b", face: "#ecfdf5" },
     x: 14,
     y: 74,
-    task: "Scanning SQLite FTS5 traces.jsonl & BigQuery m4st_intel telemetry",
+    task: "Scanning SQLite FTS5 traces.jsonl & BigQuery example_dataset telemetry",
     coordinatesWith: ["hero-shiba", "hero-kiro"],
     badge: "Hermes WebP",
   },
@@ -538,7 +538,7 @@ export const SWARM_MISSIONS: SwarmMission[] = [
   {
     id: "osint",
     label: "Scope-Locked OSINT",
-    tagline: "Allowlist-gated TLS/DNS perimeter audit + BigQuery m4st_intel sink",
+    tagline: "Allowlist-gated TLS/DNS perimeter audit + BigQuery example_dataset sink",
     route: ["nexus", "telemetry", "logistics"],
     leadIds: ["hero-m4st", "hero-shiba", "hero-chouette", "hero-kiro"],
     steps: [
@@ -557,7 +557,7 @@ export const SWARM_MISSIONS: SwarmMission[] = [
       {
         from: "hero-chouette",
         to: "hero-kiro",
-        cmd: "bq_stream(dataset='m4st_intel')",
+        cmd: "bq_stream(dataset='example_dataset')",
         result: "Logged to GCP Cloud Logging",
       },
     ],

@@ -1,0 +1,15 @@
+.vs{scroll-margin-top:110px;min-width:0;margin:24px 0;padding:clamp(12px,2vw,22px);border:1px solid var(--border-strong);border-radius:20px;background:radial-gradient(ellipse at 0 0,#ed733325,transparent 62%),var(--surface);text-align:left;overflow-wrap:anywhere;color:var(--text)}
+.vs-bar,.vs-flow,.vs-change{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+.vs-bar{margin-bottom:14px}.vs-bar strong{flex:1;font-size:18px;line-height:1.2}.vs-bar img{object-fit:contain}
+.vs button,.vs a,.vs summary{display:inline-flex;align-items:center;min-height:44px;padding:8px 11px;font:600 14px/1.35 var(--font-sans);color:var(--text);cursor:pointer;border-radius:10px}
+.vs button{background:var(--surface-2);border:1px solid var(--border-strong)}.vs button:hover,.vs a:hover{border-color:var(--accent);text-decoration:underline}
+.vs button[aria-pressed=true]{background:var(--text);color:var(--bg)}.vs button:disabled{opacity:.6}
+.vs-body{margin-top:16px;border-top:1px solid var(--border-strong);padding-top:16px}
+.vs h3{margin:12px 0 6px;font-size:22px;line-height:1.25}.hero-copy .vs p{font:15px/1.55 var(--font-sans);color:var(--text-muted);margin:10px 0}
+.vs a{text-decoration:underline;text-underline-offset:4px}.vs input{display:block;width:100%;min-width:0;padding:12px;border:1px solid var(--border-strong);border-radius:8px;background:var(--bg);color:var(--text);margin:12px 0;font-size:16px}
+.vs video{display:block;width:100%;max-height:300px;background:#111;margin:12px 0;border-radius:12px}
+.vs details,.vs .vs-change{border-bottom:1px solid var(--border);display:block}.vs summary{display:list-item;padding:12px 0}.vs small,.vs time{font:12px var(--font-mono);color:var(--text-muted)}.vs small{display:block;margin-top:12px}.vs .route-demo{padding:10px;margin-bottom:0}
+@media(max-width:500px){.vs button,.vs a{font-size:13px;padding:8px}.vs-bar img{width:36px;height:36px}.hero-grid .hero-copy{min-width:0}}
+.vs-guide{padding:16px;background:linear-gradient(120deg,#3a345322,#46bad118);border-radius:14px}
+.vs-guide img{float:right;object-fit:contain}.vs-guide select{display:block;width:100%;min-height:48px;background:var(--surface);color:var(--text);border:1px solid var(--border-strong);border-radius:9px;font:inherit;margin:10px 0;padding:7px}
+.vs-guide button{background:#bbf2e2;color:#102b24}.vs-passport{margin-top:14px}.vs-passport progress{width:100%}.vs-passport label{display:flex;gap:10px;align-items:center;margin:12px 0;font-size:14px}.vs-passport input[type=checkbox]{width:20px;height:20px;margin:0;flex:none}.vs-history article{border-left:2px solid var(--accent);padding-left:14px}.vs-history article p{margin-top:0}

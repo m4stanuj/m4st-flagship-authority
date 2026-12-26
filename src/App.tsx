@@ -29,6 +29,9 @@ import { SplitTextReveal } from "./components/reactbits/SplitTextReveal";
 import { SpotlightBento } from "./components/reactbits/SpotlightBento";
 import { StackMarquee } from "./components/reactbits/StackMarquee";
 import { SystemsWorkbench } from "./components/SystemsWorkbench";
+import { VisitorStudio } from "./components/VisitorStudio";
+import { NexusNetwork } from "./components/NexusNetwork";
+import { applyRouteMeta } from "./route-meta";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
@@ -49,9 +52,11 @@ export function App({ initialPath = "/" }: AppProps) {
   const [path, setPath] = useState<string>(() =>
     typeof window !== "undefined" ? normalizePath(window.location.pathname) : normalizePath(initialPath)
   );
+  const [lite,setLite]=useState(true);
+  useEffect(()=>{try {const saved=localStorage.getItem("m4st_lite");setLite(saved===null ? window.matchMedia("(max-width: 700px), (prefers-reduced-motion: reduce)").matches : saved==="1")}catch{}},[]);
   const [theme, setTheme] = useState<"dark" | "light">("dark");
   const [toast, setToast] = useState<string | null>(null);
-  const [cookieChoice, setCookieChoice] = useState<string | null>("all");
+  const [cookieChoice, setCookieChoice] = useState<string | null>(null);
   const [showCookieBanner, setShowCookieBanner] = useState(false);
   const [vitals, setVitals] = useState<{ lcpMs?: number; cls?: number; inpMs?: number }>({});
 
@@ -80,13 +85,15 @@ export function App({ initialPath = "/" }: AppProps) {
     setTheme(isLight ? "light" : "dark");
 
     const savedConsent = localStorage.getItem("m4st_cookie_consent");
-    if (!savedConsent) {
+    if (savedConsent !== "all" && savedConsent !== "essential") {
       setCookieChoice(null);
       const t = window.setTimeout(() => setShowCookieBanner(true), 650);
       return () => window.clearTimeout(t);
     }
     setCookieChoice(savedConsent);
   }, []);
+
+  useEffect(() => { applyRouteMeta(path); }, [path]);
 
   // Consent-gated Core Web Vitals RUM (Pillar 10 & 13)
   useEffect(() => {
@@ -286,7 +293,7 @@ export function App({ initialPath = "/" }: AppProps) {
             }}
           >
             <img src="/avatar.png" alt="Mast Anuj portrait" width={34} height={34} className="brand-avatar" />
-            <span>Mast Anuj</span>
+            <span>M4ST <small className="brand-alias">/ Mast Anuj</small></span>
           </a>
 
           <nav className="topnav" aria-label="Primary navigation">
@@ -333,18 +340,18 @@ export function App({ initialPath = "/" }: AppProps) {
         {path === "/" && (
           <>
             <section className="hero">
-              <ContourCanvas />
+              {!lite && <ContourCanvas />}
               <div className="container">
                 <div className="eyebrow-row">
-                  <DecryptedText text="MAST ANUJ // @M4STANUJ // 56-AGENT ORACLE MESH" />
+                  <DecryptedText text="M4ST / MAST ANUJ // AUTONOMOUS SYSTEMS" />
                   <span className="status-pill">
                     <span className="pulse-dot" aria-hidden="true" />
-                    56 Agents Online · Available for Sprints
+                    56 Agent Personas · Available for Sprints
                   </span>
                 </div>
 
                 <SplitTextReveal
-                  lines={["56-Agent Orbital Mesh.", "Built Solo. Zero GPU", "Bloat."]}
+                  lines={["AI tools, video", "workflows and", "playable worlds."]}
                   className="hero-title"
                 />
 
@@ -355,24 +362,13 @@ export function App({ initialPath = "/" }: AppProps) {
                       <a href={SITE.github} target="_blank" rel="noopener noreferrer">
                         {SITE.handle}
                       </a>
-                      ), an independent AI &amp; systems architect. I run a 56-agent coordinated brigade across Oracle
-                      Cloud &amp; local workstations—combining MCP toolchains, zero-VRAM LLM failover routers,
-                      KairoCut video automation, and bespoke 3D/WebGL worlds.
+                      ), an independent AI &amp; systems builder creating M4ST: agent orchestration, MCP toolchains,
+                      cloud-routed LLM gateways, creative automation with KairoCut, and interactive 3D worlds.
                     </p>
+                    <VisitorStudio lite={lite} toggle={()=>{setLite(!lite);try{localStorage.setItem("m4st_lite",lite?"0":"1")}catch{}}}/>
                     <div className="cta-row" style={{ marginBottom: 24 }}>
-                      <MagneticButton
-                        href="#brigade-arena"
-                        onClick={() => {
-                          soundEngine.playSfx("missionStart");
-                          document.getElementById("brigade-arena")?.scrollIntoView({ behavior: "smooth" });
-                        }}
-                        className="btn-solid"
-                      >
-                        Enter 56-Agent Arena <ArrowRight size={15} aria-hidden="true" />
-                      </MagneticButton>
-                      <MagneticButton href="/work" onClick={() => navigate("/work")} className="btn-outline">
-                        Explore {PROJECTS.length} Open-Source Systems
-                      </MagneticButton>
+                      <a className="btn-solid" href="/work">Review my work</a>
+                      <a className="btn-outline" href="#contact-section">Contact Anuj</a>
                     </div>
 
                     <SpotlightBento className="telemetry-panel gs-reveal">
@@ -384,7 +380,7 @@ export function App({ initialPath = "/" }: AppProps) {
                         </div>
                       </div>
                       <div className="telemetry-head">
-                        <span>Verified Live Stack</span>
+                        <span>Architecture Overview</span>
                         <span>M4ST OS v9.2</span>
                       </div>
                       {SITE.telemetry.map((row) => (
@@ -396,30 +392,31 @@ export function App({ initialPath = "/" }: AppProps) {
                     </SpotlightBento>
                   </div>
 
-                  <Hero3DStage
+                  {lite ? <img src="/scenes/mastclaw-hero.webp" alt="M4STCLAW project illustration" style={{ width:"100%", borderRadius:20, alignSelf:"start" }}/> : <Hero3DStage
                     onJumpToBrigade={() =>
                       document.getElementById("brigade-arena")?.scrollIntoView({ behavior: "smooth" })
                     }
-                  />
+                  />}
                 </div>
               </div>
             </section>
 
             <StackMarquee items={STACK_MARQUEE} />
+            <NexusNetwork />
 
             <section className="section">
               <div className="container">
                 <div className="section-head">
                   <div>
-                    <span className="sec-kicker">01 / Live Multi-Agent Coordination</span>
-                    <h2 className="sec-title">56 AI Agent Pets Working in Lockstep</h2>
+                    <span className="sec-kicker">Multi-Agent Coordination Demo</span>
+                    <h2 className="sec-title">Explore 56 Illustrated Agent Personas</h2>
                   </div>
                   <p className="sec-sub">
                     Click any mascot or dispatch a swarm run to watch M4ST Commander, Clawd, Codex, Molty, Hermes
-                    Sanctuary engineers, and 43 ANG specialists coordinate across 6 Orbital Bays.
+                    Sanctuary engineers, and 43 ANG specialists coordinate in a simulation across 6 Orbital Bays.
                   </p>
                 </div>
-                <AgentBrigadeArena />
+                {lite ? <button className="btn-outline" onClick={()=>setLite(false)}>Load interactive arena and 3D</button> : <AgentBrigadeArena />}
               </div>
             </section>
 
@@ -435,7 +432,7 @@ export function App({ initialPath = "/" }: AppProps) {
                     official M4ST Pet expression visor.
                   </p>
                 </div>
-                <CinemaReelDeck />
+                {lite ? <a href="/reels/kairocut-director.mp4">Watch the KairoCut reel</a> : <CinemaReelDeck />}
               </div>
             </section>
 
@@ -443,8 +440,8 @@ export function App({ initialPath = "/" }: AppProps) {
               <div className="container">
                 <div className="section-head">
                   <div>
-                    <span className="sec-kicker">03 / Open-Source Proofs</span>
-                    <h2 className="sec-title">Built, Tested &amp; Verified Systems</h2>
+                    <span className="sec-kicker">Open-Source Project Directory</span>
+                    <h2 className="sec-title">Explore the Engineering Systems</h2>
                   </div>
                   <a
                     href="/work"
@@ -510,7 +507,7 @@ export function App({ initialPath = "/" }: AppProps) {
                 <div className="section-head">
                   <div>
                     <span className="sec-kicker">04 / Interactive Engineering Lab</span>
-                    <h2 className="sec-title">Live Demos, CLI Benchmarks &amp; Cloud Mesh</h2>
+                    <h2 className="sec-title">Architecture, Example Traces &amp; Tools</h2>
                   </div>
                   <p className="sec-sub">
                     Inspect real recorded terminal runs, pytest gates, and Oracle + GCP architecture diagrams directly.
@@ -725,10 +722,10 @@ export function App({ initialPath = "/" }: AppProps) {
               <div className="section-head">
                 <div>
                   <span className="sec-kicker">Open-Source Portfolio</span>
-                  <h1 className="sec-title">All {PROJECTS.length} Production Systems &amp; Repositories</h1>
+                  <h1 className="sec-title">All {PROJECTS.length} Projects &amp; Repositories</h1>
                 </div>
                 <p className="sec-sub">
-                  Verified codebases under github.com/m4stanuj with automated pytest/node:test coverage and MIT licensing.
+                  Explore the repositories for implementation details, tests and individual licenses.
                 </p>
               </div>
               <div className="bento-grid">
@@ -990,7 +987,7 @@ export function App({ initialPath = "/" }: AppProps) {
               <div className="article-body">
                 <p>
                   This site self-hosts all fonts locally (zero Google Fonts CDN calls) and stores only your theme selection (
-                  <code>m4st_theme</code>) and consent status (<code>m4st_cookie_consent</code>) in browser localStorage.
+                  <code>m4st_theme</code>), Lite mode (<code>m4st_lite</code>), optional section progress (<code>m4st_passport_v1</code>) and consent status (<code>m4st_cookie_consent</code>) in browser localStorage.
                 </p>
                 <p>
                   Core Web Vitals measurement activates only when you choose Accept in the consent banner. No third-party ad
@@ -1213,7 +1210,10 @@ export function App({ initialPath = "/" }: AppProps) {
             >
               Terms
             </a>
-            <a href="/sitemap.xml">Sitemap</a>
+            <a href="https://mast-workspace.vercel.app/">MAST Intelligence</a>
+            <a href="https://m4st-sky-city.vercel.app/">M4ST Universe</a>
+            <a href="https://mast-anuj.vercel.app/">Design archive</a>
+            <a href="/resume/">Résumé</a><a href="/sitemap.xml">Sitemap</a>
             <a href="/rss.xml">RSS</a>
             <a href="/llms.txt">llms.txt</a>
             <button type="button" className="link-btn" onClick={() => setShowCookieBanner(true)}>

@@ -29,20 +29,20 @@ export const SITE = {
   email: "m4stanuj@gmail.com",
   location: "Bareilly, India · IST (UTC+5:30)",
   canonicalUrl: "https://mast-anuj.pages.dev",
-  oracleMirrorUrl: "http://130.210.56.118",
-  vercelStudioUrl: "https://m4stanujgithubio.vercel.app",
+  oracleMirrorUrl: "http://example.invalid",
+  vercelStudioUrl: "https://mast-anuj.vercel.app",
   github: "https://github.com/m4stanuj",
   x: "https://x.com/m4stanuj",
   linkedin: "https://in.linkedin.com/in/mast-anuj",
-  headline: "56-Agent Orbital Mesh. Built Solo. Zero GPU Bloat.",
+  headline: "M4ST / MAST — Build systems. Make intelligence work.",
   subhead:
-    "Mast Anuj (@m4stanuj) orchestrates 56 parallel AI agent mascots across Oracle Cloud, Model Context Protocol toolchains, zero-VRAM LLM failover routers, and bespoke 3D/WebGL worlds.",
+    "M4ST (MAST) by Mast Anuj (@m4stanuj): agent orchestration, Model Context Protocol tools, cloud LLM routing, creative automation and interactive 3D worlds.",
   telemetry: [
-    { label: "Active Agent Brigade", value: "56 Parallel Pets" },
-    { label: "Oracle Cloud Mesh", value: "130.210.56.118 (24/7)" },
-    { label: "MCP & Skill Registry", value: "21+ Servers · 128 Skills" },
-    { label: "Telemetry Warehouse", value: "GCP BigQuery (m4st_intel)" },
-    { label: "Workstation VRAM Tax", value: "0.0 GB (Cloud-Routed)" },
+    { label: "Agent visualization", value: "56 illustrative personas" },
+    { label: "Cloud architecture", value: "Oracle Cloud · private endpoints" },
+    { label: "Tool registry", value: "MCP and skill integrations" },
+    { label: "Telemetry architecture", value: "BigQuery warehouse integration" },
+    { label: "Execution design", value: "Cloud-routed workloads" },
   ],
 };
 
@@ -87,8 +87,8 @@ export const PROJECTS: ProjectItem[] = [
     summary:
       "Interactive 3D orbital sky-city portfolio powered by Three.js, Rapier3D physics, spatial Web Audio radio stations, and live 3D agent mascot companions.",
     stack: ["Three.js", "Rapier3D", "TypeScript", "GLB"],
-    metric: "60fps WebGL · Spatial Audio",
-    repoUrl: "https://github.com/m4stanuj/M4STCLAW",
+    metric: "WebGL · Spatial Audio",
+    repoUrl: "https://github.com/m4stanuj/m4st-sky-city",
     previewMedia: "/scenes/skycity-world.webp",
     highlights: [
       "Custom 3D M4ST Pet + Claw3D furniture GLBs & dynamic visor",
@@ -214,8 +214,8 @@ export const PROJECTS: ProjectItem[] = [
 ];
 
 export const STACK_MARQUEE = [
-  "56-Agent Oracle Brigade",
-  "Model Context Protocol (21+ Servers)",
+  "56 illustrated agent personas",
+  "Model Context Protocol toolchains",
   "Three.js + GLB 3D Command",
   "React 19 + Vite SSG",
   "GSAP 3 + Lenis 60fps Sync",

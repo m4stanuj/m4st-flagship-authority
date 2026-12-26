@@ -58,7 +58,7 @@ const ARCHITECTURE_VIEWS = [
     id: "oracle-vm",
     title: "Oracle Cloud VM + Docker Stack",
     src: "/scenes/real-brigade.webp",
-    caption: "Ubuntu host at 130.210.56.118 running PocketBase :8095 atomic leases, Streamable Coord MCP :8096, Uptime Kuma, Beszel & Dozzle.",
+    caption: "Ubuntu host at example.invalid running PocketBase (private endpoint) atomic leases, Streamable Coord MCP (private endpoint), Uptime Kuma, Beszel & Dozzle.",
   },
   {
     id: "zero-vram",
@@ -76,7 +76,7 @@ const ARCHITECTURE_VIEWS = [
     id: "mastclaw-topology",
     title: "M4STCLAW 3D Mesh & Memory Schema",
     src: "/scenes/mastclaw-arch3d.webp",
-    caption: "SQLite FTS5 BM25 memory + 3-tier execution gate + BigQuery m4st_intel warehouse bridge.",
+    caption: "SQLite FTS5 BM25 memory + 3-tier execution gate + BigQuery example_dataset warehouse bridge.",
   },
 ];
 
@@ -85,9 +85,9 @@ const COMMANDS: Record<string, { cmd: string; out: string }> = {
     cmd: "mast status --edge --oracle-coord",
     out: `[MAST OS v9.2 RUNTIME — 56-AGENT MESH]
 • Edge Authority:   https://mast-anuj.pages.dev (Cloudflare Pages SSG + HTTP 404)
-• Oracle VM (OCI):  130.210.56.118 (m4st-jarvis + PocketBase :8095 + Coord MCP :8096)
+• Oracle VM (OCI):  example.invalid (m4st-jarvis + PocketBase (private endpoint) + Coord MCP (private endpoint))
 • Active Brigade:   56 Agent Pets (13 Hero Specialists + 43 ANG Pixel Units)
-• BigQuery Sink:    strange-mariner-464613-n1.m4st_intel (Active)
+• BigQuery Sink:    example_project.example_dataset (example configuration)
 • Local VRAM Load:  0.0 GB (Zero-Local-Models Boundary Enforced)`,
   },
   router: {
@@ -104,7 +104,7 @@ L1 Embedded Cache:  <12 ms p95 hit (SQLite + SHA-256) | 3/3 pytest OK`,
     cmd: "cai-osint verify-scope --target 127.0.0.1",
     out: `[CAI-OSINT GUARDRAIL ENGINE]
 • Policy Mode:      Fail-closed allowlist (CAI_AUTHORIZED_TARGETS)
-• Scope Result:     AUTHORIZED (loopback verified)
+• Scope Result:     Example: authorized loopback scope
 • Socket Probes:    DNS A/AAAA, TLS cert expiry, HSTS/CSP audit
 • Unit Tests:       3/3 pytest PASS | ruff check clean`,
   },
@@ -127,7 +127,7 @@ export function SystemsWorkbench({ onNotify, vitals }: SystemsWorkbenchProps) {
 
   const tabs: { id: WorkbenchTab; label: string; icon: typeof PlayCircle }[] = [
     { id: "demos", label: "System Demos", icon: PlayCircle },
-    { id: "terminal", label: "Live CLI Proofs", icon: Terminal },
+    { id: "terminal", label: "Illustrative CLI Traces", icon: Terminal },
     { id: "topology", label: "Cloud & Schematics", icon: Cpu },
   ];
 
@@ -232,6 +232,7 @@ export function SystemsWorkbench({ onNotify, vitals }: SystemsWorkbenchProps) {
             ))}
           </div>
 
+          <p className="muted">Illustrative, sanitized example traces; not live command execution or uptime evidence.</p>
           <div className="terminal-box" aria-live="polite">
             <div className="terminal-top">
               <span>
@@ -244,7 +245,7 @@ export function SystemsWorkbench({ onNotify, vitals }: SystemsWorkbenchProps) {
                   try {
                     await navigator.clipboard.writeText(`${activeCmd.cmd}\n${activeCmd.out}`);
                     setCopiedCmd(true);
-                    onNotify("Copied terminal proof to clipboard.");
+                    onNotify("Copied example trace to clipboard.");
                     window.setTimeout(() => setCopiedCmd(false), 2000);
                   } catch {
                     onNotify("Clipboard unavailable.");
